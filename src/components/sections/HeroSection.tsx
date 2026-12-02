@@ -208,7 +208,7 @@ export function HeroSection() {
                 <Users className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-900">48+ Talenta Muda</p>
+                <p className="text-xs font-bold text-slate-900">21 Talenta Muda</p>
                 <div className="flex items-center gap-1 text-[11px] text-slate-500">
                   <Calendar className="h-3 w-3 text-blue-500" />
                   <span>Feb – Mei 2026</span>

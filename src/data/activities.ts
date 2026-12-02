@@ -14,7 +14,7 @@ export const activityCategories: ActivityCategory[] = [
 const ulangTahunTemplate: Omit<ActivityItem, 'id'> = {
   title: 'Perayaan Ulang Tahun Bersama Peserta MagangHub Batch 3',
   category: 'Kolaborasi dan Diskusi',
-  date: 'Maret 2026',
+  date: '30 November 2026',
   location: 'Kantor BPN Sampang',
   shortDescription:
     'Momen kebersamaan dan perayaan ulang tahun bersama seluruh peserta MagangHub Batch 3 di Kantor BPN Sampang untuk mempererat kekompakan tim.',

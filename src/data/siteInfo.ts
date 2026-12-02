@@ -22,10 +22,10 @@ export const siteInfo: SiteInfo = {
     absensiUrl: 'https://monev.maganghub.kemnaker.go.id/dashboard/riwayat',
   },
   stats: [
-    { label: 'Peserta Aktif', value: '48', suffix: '+' },
-    { label: 'Divisi Penempatan', value: '8', suffix: ' Bidang' },
+    { label: 'Peserta Aktif', value: '21' },
+    { label: 'Divisi Penempatan', value: '6', suffix: ' Bidang' },
     { label: 'Agenda & Workshop', value: '24', suffix: '+' },
-    { label: 'Institusi Mitra', value: '16', suffix: ' Kampus' },
+    { label: 'Institusi', value: '9', suffix: ' Kampus' },
   ],
 };
 

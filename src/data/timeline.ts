@@ -18,7 +18,7 @@ export const timelineData: TimelineStep[] = [
     period: '25 Januari 2026',
     status: 'completed',
     description:
-      'Penetapan resmi 48 peserta terpilih MagangHub Batch 3 beserta pembagian divisi penempatan dan mentor pendamping.',
+      'Penetapan resmi 21 peserta terpilih MagangHub Batch 3 beserta pembagian divisi penempatan dan mentor pendamping.',
     deliverables: ['Surat penetapan peserta', 'Pembagian kelompok mentor', 'Akses kanal komunikasi resmi'],
   },
   {
