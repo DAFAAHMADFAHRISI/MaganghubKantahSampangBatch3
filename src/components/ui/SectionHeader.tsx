@@ -37,7 +37,7 @@ export function SectionHeader({
         <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
         {badge}
       </span>
-      <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
         {title}{' '}
         {highlight && (
           <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">

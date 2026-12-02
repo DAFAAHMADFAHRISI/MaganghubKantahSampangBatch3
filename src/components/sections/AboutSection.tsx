@@ -16,7 +16,7 @@ const iconMap: Record<AboutFeature['iconName'], typeof Target> = {
 
 export function AboutSection() {
   return (
-    <section id="tentang" className="relative bg-white py-20 sm:py-24 lg:py-28">
+    <section id="tentang" className="relative bg-white py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           badge="Tentang Program"

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Calendar, Camera, ClipboardCheck, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Camera, Sparkles, Users } from 'lucide-react';
 import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -111,16 +111,6 @@ export function HeroSection() {
               >
                 <span>Tentang Program</span>
               </button>
-
-              <a
-                href={siteInfo.contact.absensiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-6 py-3.5 text-sm font-semibold text-emerald-700 shadow-xs backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-100 sm:w-auto"
-              >
-                <ClipboardCheck className="h-4 w-4" />
-                <span>Absensi Magang</span>
-              </a>
             </motion.div>
 
             {/* Quick Stats Strip */}
@@ -187,7 +177,7 @@ export function HeroSection() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -top-5 -right-2 hidden rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-lg shadow-slate-900/10 backdrop-blur-md sm:flex sm:items-center sm:gap-3"
+              className="absolute -top-5 -right-2 hidden rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-lg shadow-slate-900/10 backdrop-blur-md md:flex md:items-center md:gap-3"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
                 <Camera className="h-5 w-5" />
@@ -202,7 +192,7 @@ export function HeroSection() {
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute -bottom-5 -left-2 hidden rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-lg shadow-slate-900/10 backdrop-blur-md sm:flex sm:items-center sm:gap-3"
+              className="absolute -bottom-5 -left-2 hidden rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-lg shadow-slate-900/10 backdrop-blur-md md:flex md:items-center md:gap-3"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
                 <Users className="h-5 w-5" />

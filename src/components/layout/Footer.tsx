@@ -21,9 +21,9 @@ export function Footer() {
 
   return (
     <footer className="bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          <div className="sm:col-span-2 lg:col-span-5">
             <BrandLogo variant="light" />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
               Platform informasi dan dokumentasi perjalanan kegiatan peserta MagangHub Batch 3 di
@@ -80,16 +80,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href={siteInfo.contact.absensiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-cyan-400 transition-colors hover:text-cyan-300"
-                >
-                  Absensi Magang ↗
-                </a>
-              </li>
             </ul>
           </div>
 

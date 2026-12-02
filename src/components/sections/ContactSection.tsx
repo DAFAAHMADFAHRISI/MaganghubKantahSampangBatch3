@@ -29,7 +29,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="relative bg-slate-50 py-20 sm:py-24 lg:py-28">
+    <section id="kontak" className="relative bg-slate-50 py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           badge="Hubungi Kami"
@@ -151,12 +151,12 @@ export function ContactSection() {
                 </a>
 
                 <a
-                  href={siteInfo.contact.absensiUrl}
+                  href={siteInfo.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 sm:ml-auto sm:w-auto sm:py-2"
                 >
-                  <span>Absensi Magang</span>
+                  <span>Kunjungi Instagram</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
