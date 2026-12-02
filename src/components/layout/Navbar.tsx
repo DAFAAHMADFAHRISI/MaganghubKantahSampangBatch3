@@ -49,7 +49,7 @@ export function Navbar() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-slate-200/80 bg-white/85 py-3 shadow-sm shadow-slate-900/5 backdrop-blur-xl'
+          ? 'border-b border-slate-200/80 bg-white/95 py-3 shadow-sm shadow-slate-900/5 sm:bg-white/85 sm:backdrop-blur-xl'
           : 'bg-transparent py-4',
       )}
     >
@@ -67,7 +67,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-white/80 p-1.5 shadow-xs backdrop-blur-md lg:flex" aria-label="Navigasi Utama">
+        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-white/90 p-1.5 shadow-xs sm:backdrop-blur-md lg:flex" aria-label="Navigasi Utama">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -162,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-b border-slate-200 bg-white lg:hidden"
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Navigasi Mobile">
               {navItems.map((item, idx) => {

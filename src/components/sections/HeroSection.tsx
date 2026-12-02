@@ -133,7 +133,7 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-6"
           >
-            <div className="relative rounded-3xl border border-white/80 bg-white/70 p-2.5 shadow-2xl shadow-blue-950/10 backdrop-blur-md">
+            <div className="relative rounded-3xl border border-white/80 bg-white/95 p-2.5 shadow-2xl shadow-blue-950/10 sm:bg-white/70 sm:backdrop-blur-md">
               <div className="overflow-hidden rounded-2xl">
                 <Swiper
                   modules={[Autoplay, Pagination, EffectFade]}

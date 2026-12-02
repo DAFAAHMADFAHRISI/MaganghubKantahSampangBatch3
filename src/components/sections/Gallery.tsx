@@ -22,13 +22,12 @@ export function Gallery({ items, onOpenLightbox }: GalleryProps) {
   }
 
   return (
-    <div className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+    <div className="mt-10 columns-1 gap-4 space-y-4 sm:columns-2 sm:gap-5 sm:space-y-5 lg:columns-3">
       {items.map((item, index) => (
         <motion.button
           key={item.id}
           type="button"
-          layout
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
           onClick={() => onOpenLightbox(index)}

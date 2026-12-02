@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { participantsData } from '../../data/participants';
 import { cn } from '../../utils/cn';
@@ -50,13 +50,13 @@ export function ParticipantSection() {
           })}
         </div>
 
-        <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {filteredParticipants.map((participant) => (
               <ParticipantCard key={participant.id} participant={participant} />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

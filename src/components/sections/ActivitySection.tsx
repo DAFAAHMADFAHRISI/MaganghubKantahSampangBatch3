@@ -68,7 +68,7 @@ export function ActivitySection() {
             </p>
           </div>
         ) : (
-          <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {filteredActivities.map((activity) => (
                 <ActivityCard
@@ -78,7 +78,7 @@ export function ActivitySection() {
                 />
               ))}
             </AnimatePresence>
-          </motion.div>
+          </div>
         )}
       </div>
 
