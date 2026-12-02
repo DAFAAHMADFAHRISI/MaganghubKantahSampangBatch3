@@ -23,6 +23,7 @@ export function ParticipantCard({ participant }: ParticipantCardProps) {
             src={participant.avatar}
             alt={participant.name}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>

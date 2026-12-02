@@ -30,7 +30,7 @@ export function Gallery({ items, onOpenLightbox }: GalleryProps) {
           layout
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: index * 0.04 }}
+          transition={{ duration: 0.25 }}
           onClick={() => onOpenLightbox(index)}
           className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
@@ -38,6 +38,7 @@ export function Gallery({ items, onOpenLightbox }: GalleryProps) {
             src={item.image}
             alt={item.title}
             loading="lazy"
+            decoding="async"
             className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
 

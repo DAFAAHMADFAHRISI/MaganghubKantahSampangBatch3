@@ -10,19 +10,19 @@ import { siteInfo } from '../../data/siteInfo';
 const heroSlides = [
   {
     image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75',
     label: 'Kolaborasi Lintas Divisi',
     caption: 'Sesi ideation & diskusi tim kreatif Batch 3',
   },
   {
     image:
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=75',
     label: 'Pelatihan & Pembekalan',
     caption: 'Bootcamp Agile & komunikasi profesional',
   },
   {
     image:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=75',
     label: 'Mentoring Intensif',
     caption: 'Pendampingan langsung bersama praktisi industri',
   },
@@ -41,17 +41,9 @@ export function HeroSection() {
       {/* Background Dot Grid */}
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-70" />
 
-      {/* Decorative Gradient Orbs */}
-      <motion.div
-        animate={{ y: [0, -18, 0], x: [0, 10, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl"
-      />
-      <motion.div
-        animate={{ y: [0, 20, 0], x: [0, -12, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl"
-      />
+      {/* Decorative Gradient Orbs (Static for smooth mobile GPU performance) */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -151,11 +143,13 @@ export function HeroSection() {
                   loop
                   className="aspect-[4/3] w-full"
                 >
-                  {heroSlides.map((slide) => (
+                  {heroSlides.map((slide, idx) => (
                     <SwiperSlide key={slide.label} className="relative">
                       <img
                         src={slide.image}
                         alt={slide.caption}
+                        decoding="async"
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
                         className="h-full w-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />

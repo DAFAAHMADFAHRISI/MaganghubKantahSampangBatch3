@@ -22,7 +22,7 @@ export const documentationData: DocumentationItem[] = [
     date: '02 Feb 2026',
     caption: 'Suasana antusias seluruh peserta saat menghadiri sesi pembekalan perdana di aula utama.',
     image:
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=750&q=75',
     aspect: 'landscape',
   },
   {
@@ -32,7 +32,7 @@ export const documentationData: DocumentationItem[] = [
     date: '14 Feb 2026',
     caption: 'Kolaborasi peserta UI/UX dan Frontend dalam menyusun alur antarmuka pengguna.',
     image:
-      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=750&q=75',
     aspect: 'portrait',
   },
   {
@@ -42,7 +42,7 @@ export const documentationData: DocumentationItem[] = [
     date: '20 Feb 2026',
     caption: 'Sinkronisasi progres tugas mingguan dan pembahasan target proyek harian.',
     image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=750&q=75',
     aspect: 'landscape',
   },
   {
@@ -52,7 +52,7 @@ export const documentationData: DocumentationItem[] = [
     date: '04 Mar 2026',
     caption: 'Peserta meninjau langsung proses operasional mitra dan mencatat masukan pengguna.',
     image:
-      'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=750&q=75',
     aspect: 'square',
   },
   {
@@ -62,7 +62,7 @@ export const documentationData: DocumentationItem[] = [
     date: '18 Mar 2026',
     caption: 'Sesi praktik langsung bersama narasumber industri untuk mengasah keterampilan teknis.',
     image:
-      'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=750&q=75',
     aspect: 'landscape',
   },
   {
@@ -72,7 +72,7 @@ export const documentationData: DocumentationItem[] = [
     date: '27 Mar 2026',
     caption: 'Suasana kerja kolaboratif saat melakukan review komponen aplikasi secara bersama-sama.',
     image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=750&q=75',
     aspect: 'landscape',
   },
   {
@@ -82,7 +82,7 @@ export const documentationData: DocumentationItem[] = [
     date: '10 Apr 2026',
     caption: 'Pemaparan capaian proyek tengah semester di hadapan mentor dan koordinator program.',
     image:
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=750&q=75',
     aspect: 'portrait',
   },
   {
@@ -92,7 +92,7 @@ export const documentationData: DocumentationItem[] = [
     date: '17 Apr 2026',
     caption: 'Pertukaran ide antarpeserta dalam sesi ideation untuk menyempurnakan proyek akhir.',
     image:
-      'https://images.unsplash.com/photo-1521737711867-e3b97375f9b2?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1521737711867-e3b97375f9b2?auto=format&fit=crop&w=750&q=75',
     aspect: 'square',
   },
   {
@@ -102,7 +102,7 @@ export const documentationData: DocumentationItem[] = [
     date: '24 Apr 2026',
     caption: 'Dokumentasi bersama tim operasional setelah menyelesaikan rangkaian uji coba lapangan.',
     image:
-      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=750&q=75',
     aspect: 'landscape',
   },
 ];
