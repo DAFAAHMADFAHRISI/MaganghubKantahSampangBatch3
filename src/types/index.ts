@@ -56,6 +56,8 @@ export interface TimelineStep {
   stepNumber: string;
   title: string;
   period: string;
+  startDate: string;
+  endDate: string;
   status: TimelineStatus;
   description: string;
   deliverables: string[];
