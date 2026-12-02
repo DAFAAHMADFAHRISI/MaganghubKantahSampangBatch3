@@ -82,16 +82,28 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <a
+              href={siteInfo.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka lokasi Kantor BPN Sampang di Google Maps"
+              className="group block rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all hover:border-blue-300 hover:shadow-md"
+            >
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                   <MapPin className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                    Lokasi Instansi (Placeholder)
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed font-medium text-slate-700">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                      Lokasi Kantor BPN Sampang
+                    </p>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                      <span>Buka Maps</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed font-medium text-slate-700 group-hover:text-slate-900">
                     {siteInfo.contact.address}
                   </p>
                   <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-500">
@@ -100,7 +112,7 @@ export function ContactSection() {
                   </p>
                 </div>
               </div>
-            </div>
+            </a>
 
             {/* External Platform & Socials */}
             <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-600 to-cyan-500 p-6 text-white shadow-lg shadow-blue-600/20">

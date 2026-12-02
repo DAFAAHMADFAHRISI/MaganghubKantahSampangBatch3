@@ -13,13 +13,15 @@ export const siteInfo: SiteInfo = {
   contact: {
     email: 'halo.batch3@maganghub-placeholder.id',
     phone: '+62 812-0000-0003 (Placeholder)',
-    address: 'Gedung Pusat Inovasi & Kolaborasi Lt. 3, Jl. Contoh Instansi No. 123 (Ganti dengan alamat resmi)',
+    address:
+      'Jl. Jaksa Agung Suprapto No.1A, Rw. III, Gn. Sekar, Kec. Sampang, Kabupaten Sampang, Jawa Timur 69216',
     officeHours: 'Senin – Jumat, 08.00 – 17.00 WIB',
     instagramUrl: 'https://www.instagram.com/maganghub.kantahsampang/?hl=en',
     linkedinUrl: 'https://linkedin.com',
     youtubeUrl: 'https://youtube.com',
     portalUrl: 'https://example.com',
     absensiUrl: 'https://monev.maganghub.kemnaker.go.id/dashboard/riwayat',
+    mapsUrl: 'https://maps.app.goo.gl/gbyhSQUxeJgPUXuw8',
   },
   stats: [
     { label: 'Peserta Aktif', value: '21' },
