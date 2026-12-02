@@ -45,7 +45,7 @@ export interface ParticipantItem {
   division: string;
   role: string;
   bio: string;
-  avatar: string;
+  avatar?: string;
   skills: string[];
 }
 
