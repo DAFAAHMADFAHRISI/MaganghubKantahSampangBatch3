@@ -96,15 +96,15 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-2.5">
+        {/* Desktop & Mobile Absensi CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <a
             href={siteInfo.contact.absensiUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:shadow-md sm:inline-flex"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:shadow-md sm:px-4 sm:py-2 sm:text-sm"
           >
-            <ClipboardCheck className="h-4 w-4" />
+            <ClipboardCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span>Absensi</span>
           </a>
 

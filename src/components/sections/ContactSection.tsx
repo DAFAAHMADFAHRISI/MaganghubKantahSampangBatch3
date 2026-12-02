@@ -45,7 +45,7 @@ export function ContactSection() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="space-y-4 lg:col-span-5"
+            className="min-w-0 space-y-4 lg:col-span-5"
           >
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
               <div className="flex items-start gap-4">
@@ -169,7 +169,7 @@ export function ContactSection() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
-            className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7"
+            className="min-w-0 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7"
           >
             <h3 className="font-display text-xl font-bold text-slate-900">
               Kirim Pesan atau Pertanyaan

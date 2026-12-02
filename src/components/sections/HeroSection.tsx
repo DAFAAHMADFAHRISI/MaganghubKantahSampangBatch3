@@ -48,7 +48,7 @@ export function HeroSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Content */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -131,7 +131,7 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative lg:col-span-6"
+            className="relative min-w-0 lg:col-span-6"
           >
             <div className="relative rounded-3xl border border-white/80 bg-white/95 p-2.5 shadow-2xl shadow-blue-950/10 sm:bg-white/70 sm:backdrop-blur-md">
               <div className="overflow-hidden rounded-2xl">

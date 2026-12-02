@@ -34,7 +34,7 @@ export function AboutSection() {
           className="mt-10 overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 p-6 text-white shadow-xl sm:mt-12 sm:p-10 lg:p-12"
         >
           <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wider text-cyan-300 uppercase">
                 Nilai & Pengalaman Peserta
               </span>
