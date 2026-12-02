@@ -15,7 +15,7 @@ export const siteInfo: SiteInfo = {
     phone: '+62 812-0000-0003 (Placeholder)',
     address: 'Gedung Pusat Inovasi & Kolaborasi Lt. 3, Jl. Contoh Instansi No. 123 (Ganti dengan alamat resmi)',
     officeHours: 'Senin – Jumat, 08.00 – 17.00 WIB',
-    instagramUrl: 'https://instagram.com',
+    instagramUrl: 'https://www.instagram.com/maganghub.kantahsampang/?hl=en',
     linkedinUrl: 'https://linkedin.com',
     youtubeUrl: 'https://youtube.com',
     portalUrl: 'https://example.com',
