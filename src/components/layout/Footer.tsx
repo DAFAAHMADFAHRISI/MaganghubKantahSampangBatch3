@@ -92,10 +92,6 @@ export function Footer() {
               <br />
               <span className="font-semibold text-white">16 Nov 2026 – 15 Mei 2027</span>
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
-              Seluruh data peserta, kegiatan, dan kontak pada versi awal ini menggunakan mock data
-              yang mudah diperbarui melalui folder <code className="text-cyan-400">src/data/</code>.
-            </p>
           </div>
         </div>
 
