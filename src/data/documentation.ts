@@ -1,3 +1,4 @@
+import petaBidangImg from '../assets/images/peta-bidang-tanah.jpg';
 import type { DocumentationCategory, DocumentationItem } from '../types';
 
 export const documentationCategories: DocumentationCategory[] = [
@@ -17,12 +18,12 @@ export const documentationCategories: DocumentationCategory[] = [
 export const documentationData: DocumentationItem[] = [
   {
     id: 'doc-1',
-    title: 'Sesi Pembukaan & Pembekalan Awal Batch 3',
-    category: 'Pembekalan',
-    date: '02 Feb 2026',
-    caption: 'Suasana antusias seluruh peserta saat menghadiri sesi pembekalan perdana di aula utama.',
-    image:
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=750&q=75',
+    title: 'Pemetaan & Deliniasi Peta Kerja Bidang Tanah',
+    category: 'Kegiatan Harian',
+    date: '2026',
+    caption:
+      'Dokumentasi pekerjaan pemetaan bidang tanah, deliniasi batas, serta pengolahan data spasial di Kantor BPN Sampang.',
+    image: petaBidangImg,
     aspect: 'landscape',
   },
   {

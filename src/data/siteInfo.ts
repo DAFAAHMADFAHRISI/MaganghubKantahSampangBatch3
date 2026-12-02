@@ -9,7 +9,7 @@ export const siteInfo: SiteInfo = {
   heroSubtitle:
     'Platform informasi resmi yang merangkum seluruh rangkaian kegiatan, pelatihan kompetensi, kolaborasi lintas seksi, serta potret perjalanan inspiratif peserta MagangHub Batch 3 di Kantor BPN Sampang.',
   aboutSummary:
-    'MagangHub Batch 3 merupakan program pemagangan terstruktur yang dilaksanakan di Kantor BPN Sampang (Kantor Pertanahan Kabupaten Sampang). Program ini menjembatani mahasiswa dengan lingkungan kerja pelayanan publik dan tata kelola pertanahan melalui pendampingan intensif, proyek nyata, serta penguatan soft skills.',
+    'MagangHub adalah platform resmi Kementerian Ketenagakerjaan RI (MagangHub Kemnaker) yang memfasilitasi Program Pemagangan Nasional bagi fresh graduate perguruan tinggi untuk bekerja dan belajar langsung di perusahaan, BUMN, atau instansi mitra selama 6 bulan. Program ini terintegrasi dengan ekosistem SIAPkerja dan dirancang untuk menjembatani dunia pendidikan dengan industri.',
   contact: {
     email: 'halo.batch3@maganghub-placeholder.id',
     phone: '+62 812-0000-0003 (Placeholder)',

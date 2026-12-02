@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
 import { fadeInUp, viewportConfig } from '../../animations/variants';
 import { cn } from '../../utils/cn';
 
@@ -6,7 +7,7 @@ interface SectionHeaderProps {
   badge: string;
   title: string;
   highlight?: string;
-  subtitle: string;
+  subtitle: ReactNode;
   align?: 'center' | 'left';
   className?: string;
 }

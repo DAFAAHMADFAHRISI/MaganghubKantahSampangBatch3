@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Award, Compass, Layers, Sparkles, Target, Users } from 'lucide-react';
 import { fadeInUp, staggerContainer, viewportConfig } from '../../animations/variants';
-import { aboutFeatures, siteInfo } from '../../data/siteInfo';
+import { aboutFeatures } from '../../data/siteInfo';
 import type { AboutFeature } from '../../types';
 import { SectionHeader } from '../ui/SectionHeader';
 
@@ -22,7 +22,23 @@ export function AboutSection() {
           badge="Tentang Program"
           title="Mengenal Lebih Dekat"
           highlight="MagangHub Batch 3"
-          subtitle={siteInfo.aboutSummary}
+          subtitle={
+            <>
+              MagangHub adalah platform resmi Kementerian Ketenagakerjaan RI (
+              <a
+                href="https://maganghub.kemnaker.go.id/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 underline decoration-blue-300 underline-offset-4 transition-colors hover:text-blue-700"
+              >
+                MagangHub Kemnaker
+              </a>
+              ) yang memfasilitasi Program Pemagangan Nasional bagi fresh graduate perguruan
+              tinggi untuk bekerja dan belajar langsung di perusahaan, BUMN, atau instansi mitra
+              selama 6 bulan. Program ini terintegrasi dengan ekosistem SIAPkerja dan dirancang
+              untuk menjembatani dunia pendidikan dengan industri.
+            </>
+          }
         />
 
         {/* Highlight Banner */}
