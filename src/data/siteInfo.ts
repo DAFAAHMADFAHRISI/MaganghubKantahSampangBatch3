@@ -11,7 +11,7 @@ export const siteInfo: SiteInfo = {
   aboutSummary:
     'MagangHub adalah platform resmi Kementerian Ketenagakerjaan RI (MagangHub Kemnaker) yang memfasilitasi Program Pemagangan Nasional bagi fresh graduate perguruan tinggi untuk bekerja dan belajar langsung di perusahaan, BUMN, atau instansi mitra selama 6 bulan. Program ini terintegrasi dengan ekosistem SIAPkerja dan dirancang untuk menjembatani dunia pendidikan dengan industri.',
   contact: {
-    email: 'halo.batch3@maganghub-placeholder.id',
+    email: 'dafamangku@gmail.com',
     phone: '+62 812-0000-0003 (Placeholder)',
     address:
       'Jl. Jaksa Agung Suprapto No.1A, Rw. III, Gn. Sekar, Kec. Sampang, Kabupaten Sampang, Jawa Timur 69216',
