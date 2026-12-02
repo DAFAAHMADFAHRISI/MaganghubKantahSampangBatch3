@@ -1,3 +1,5 @@
+import logoBpnSampang from '../../assets/icons/logo-bpn-sampang.jpg';
+import logoMaganghub from '../../assets/icons/logo-maganghub.png';
 import { cn } from '../../utils/cn';
 
 interface BrandLogoProps {
@@ -9,36 +11,24 @@ export function BrandLogo({ variant = 'dark', className }: BrandLogoProps) {
   const isLight = variant === 'light';
 
   return (
-    <div className={cn('inline-flex items-center gap-3 select-none', className)}>
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-400 text-white shadow-md shadow-blue-600/25">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          <path
-            d="M4 18V6L9.5 13L15 6V18"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="19" cy="7" r="2.3" fill="#FBBF24" />
-          <path
-            d="M19 12V18"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-          />
-        </svg>
+    <div className={cn('inline-flex items-center gap-2 select-none sm:gap-3', className)}>
+      <div className="flex items-center gap-1.5">
+        <img
+          src={logoBpnSampang}
+          alt="Logo Kantor Pertanahan Kabupaten Sampang"
+          className="h-8 w-8 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-slate-200/80 sm:h-10 sm:w-10"
+        />
+        <img
+          src={logoMaganghub}
+          alt="Logo MagangHub Kemnaker"
+          className="h-8 w-8 shrink-0 rounded-xl bg-white object-contain p-0.5 shadow-sm ring-1 ring-slate-200/80 sm:h-10 sm:w-10"
+        />
       </div>
+
       <div className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display text-base font-extrabold tracking-tight sm:text-lg',
+            'font-display text-sm font-extrabold tracking-tight sm:text-lg',
             isLight ? 'text-white' : 'text-slate-900',
           )}
         >
@@ -46,7 +36,7 @@ export function BrandLogo({ variant = 'dark', className }: BrandLogoProps) {
         </span>
         <span
           className={cn(
-            'mt-0.5 text-[10px] font-bold tracking-[0.2em] uppercase',
+            'mt-0.5 text-[9px] font-bold tracking-[0.18em] uppercase sm:text-[10px] sm:tracking-[0.2em]',
             isLight ? 'text-blue-200' : 'text-slate-500',
           )}
         >
