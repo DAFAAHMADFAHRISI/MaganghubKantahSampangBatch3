@@ -57,9 +57,9 @@ export function Lightbox({ items, currentIndex, onClose, onPrev, onNext }: Light
               onPrev();
             }}
             aria-label="Gambar sebelumnya"
-            className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25 sm:left-6"
+            className="absolute left-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur-sm transition hover:bg-white/25 sm:left-6 sm:h-11 sm:w-11 sm:bg-white/10"
           >
-            <ChevronLeft className="h-6 w-6" />
+            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
           {/* Next Button */}
@@ -70,9 +70,9 @@ export function Lightbox({ items, currentIndex, onClose, onPrev, onNext }: Light
               onNext();
             }}
             aria-label="Gambar berikutnya"
-            className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25 sm:right-6"
+            className="absolute right-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur-sm transition hover:bg-white/25 sm:right-6 sm:h-11 sm:w-11 sm:bg-white/10"
           >
-            <ChevronRight className="h-6 w-6" />
+            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
 
           {/* Image & Caption Container */}

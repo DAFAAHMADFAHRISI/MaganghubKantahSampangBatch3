@@ -71,7 +71,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08 }}
-              className="mt-6 font-display text-4xl leading-[1.12] font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]"
+              className="mt-5 font-display text-3xl leading-[1.14] font-extrabold tracking-tight text-slate-900 sm:mt-6 sm:text-5xl lg:text-[3.4rem]"
             >
               {siteInfo.heroTitle}{' '}
               <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
@@ -93,12 +93,12 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <button
                 type="button"
                 onClick={() => scrollTo('kegiatan')}
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/30 sm:w-auto"
               >
                 <span>Jelajahi Kegiatan</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -107,7 +107,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollTo('tentang')}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-xs backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-xs backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700 sm:w-auto"
               >
                 <span>Tentang Program</span>
               </button>
@@ -159,11 +159,11 @@ export function HeroSection() {
                         className="h-full w-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                      <div className="absolute right-5 bottom-8 left-5 text-white">
-                        <span className="inline-block rounded-full bg-blue-500/90 px-3 py-1 text-[11px] font-semibold tracking-wide uppercase backdrop-blur-sm">
+                      <div className="absolute right-4 bottom-7 left-4 text-white sm:right-5 sm:bottom-8 sm:left-5">
+                        <span className="inline-block rounded-full bg-blue-500/90 px-3 py-1 text-[10px] font-semibold tracking-wide uppercase backdrop-blur-sm sm:text-[11px]">
                           {slide.label}
                         </span>
-                        <p className="mt-2 font-display text-lg font-bold sm:text-xl">
+                        <p className="mt-1.5 font-display text-base font-bold sm:mt-2 sm:text-xl">
                           {slide.caption}
                         </p>
                       </div>

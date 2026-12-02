@@ -36,7 +36,7 @@ export function ActivitySection() {
         />
 
         {/* Category Filter Pills */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        <div className="no-scrollbar -mx-4 mt-8 flex items-center gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
           {activityCategories.map((category) => {
             const isSelected = selectedCategory === category;
             return (
@@ -45,7 +45,7 @@ export function ActivitySection() {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
+                  'shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all sm:text-sm',
                   isSelected
                     ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-600/20'
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700',

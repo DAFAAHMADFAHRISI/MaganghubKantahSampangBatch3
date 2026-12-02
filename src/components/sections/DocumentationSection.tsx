@@ -45,7 +45,7 @@ export function DocumentationSection() {
         />
 
         {/* Category Filter */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        <div className="no-scrollbar -mx-4 mt-8 flex items-center gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
           {documentationCategories.map((category) => {
             const isSelected = selectedCategory === category;
             return (
@@ -54,7 +54,7 @@ export function DocumentationSection() {
                 type="button"
                 onClick={() => handleCategoryChange(category)}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm',
+                  'shrink-0 rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all sm:text-sm',
                   isSelected
                     ? 'bg-slate-900 text-white shadow-md'
                     : 'border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-300 hover:bg-white hover:text-blue-700',

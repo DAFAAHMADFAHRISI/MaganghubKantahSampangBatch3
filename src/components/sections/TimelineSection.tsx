@@ -92,7 +92,7 @@ export function TimelineSection() {
                       type="button"
                       onClick={() => setActiveId(step.id)}
                       className={cn(
-                        'w-full rounded-2xl border p-6 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600',
+                        'w-full rounded-2xl border p-5 text-left transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-6',
                         isSelected
                           ? 'border-blue-300 bg-gradient-to-br from-white to-blue-50/70 shadow-lg shadow-blue-950/8'
                           : 'border-slate-200/90 bg-white shadow-xs hover:border-blue-200 hover:shadow-md',

@@ -31,7 +31,7 @@ export function AboutSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportConfig}
-          className="mt-12 overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 p-8 text-white shadow-xl sm:p-10 lg:p-12"
+          className="mt-10 overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 p-6 text-white shadow-xl sm:mt-12 sm:p-10 lg:p-12"
         >
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -49,7 +49,7 @@ export function AboutSection() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5">
               {[
                 { title: 'Proyek Nyata', desc: 'Terlibat langsung dalam inisiatif tim' },
                 { title: 'Mentor Aktif', desc: 'Review & feedback berkala' },
