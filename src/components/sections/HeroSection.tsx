@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Calendar, Camera, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Camera, ClipboardCheck, Sparkles, Users } from 'lucide-react';
 import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
@@ -111,6 +111,16 @@ export function HeroSection() {
               >
                 <span>Tentang Program</span>
               </button>
+
+              <a
+                href={siteInfo.contact.absensiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-6 py-3.5 text-sm font-semibold text-emerald-700 shadow-xs backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-100 sm:w-auto"
+              >
+                <ClipboardCheck className="h-4 w-4" />
+                <span>Absensi Magang</span>
+              </a>
             </motion.div>
 
             {/* Quick Stats Strip */}

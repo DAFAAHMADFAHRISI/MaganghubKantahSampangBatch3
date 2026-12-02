@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ClipboardCheck, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { siteInfo } from '../../data/siteInfo';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { cn } from '../../utils/cn';
 import { BrandLogo } from '../ui/BrandLogo';
@@ -96,14 +97,24 @@ export function Navbar() {
         </nav>
 
         {/* Desktop CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <a
+            href={siteInfo.contact.absensiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:shadow-md sm:inline-flex"
+          >
+            <ClipboardCheck className="h-4 w-4" />
+            <span>Absensi</span>
+          </a>
+
           <a
             href="#timeline"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('timeline');
             }}
-            className="hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md xl:inline-flex"
           >
             <span>Timeline</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -180,12 +191,21 @@ export function Navbar() {
                 );
               })}
               <a
+                href={siteInfo.contact.absensiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold text-white shadow-sm"
+              >
+                <ClipboardCheck className="h-4 w-4" />
+                <span>Absensi Magang</span>
+              </a>
+              <a
                 href="#timeline"
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick('timeline');
                 }}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold text-white shadow-sm"
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800"
               >
                 <span>Lihat Timeline Program</span>
                 <ArrowUpRight className="h-4 w-4" />

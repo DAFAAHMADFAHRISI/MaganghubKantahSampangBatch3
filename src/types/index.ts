@@ -86,6 +86,7 @@ export interface SiteInfo {
     linkedinUrl: string;
     youtubeUrl: string;
     portalUrl: string;
+    absensiUrl: string;
   };
   stats: {
     label: string;

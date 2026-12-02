@@ -19,6 +19,7 @@ export const siteInfo: SiteInfo = {
     linkedinUrl: 'https://linkedin.com',
     youtubeUrl: 'https://youtube.com',
     portalUrl: 'https://example.com',
+    absensiUrl: 'https://monev.maganghub.kemnaker.go.id/dashboard/profil',
   },
   stats: [
     { label: 'Peserta Aktif', value: '48', suffix: '+' },

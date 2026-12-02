@@ -80,6 +80,16 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={siteInfo.contact.absensiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-cyan-400 transition-colors hover:text-cyan-300"
+                >
+                  Absensi Magang ↗
+                </a>
+              </li>
             </ul>
           </div>
 

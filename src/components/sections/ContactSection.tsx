@@ -139,12 +139,12 @@ export function ContactSection() {
                 </a>
 
                 <a
-                  href={siteInfo.contact.portalUrl}
+                  href={siteInfo.contact.absensiUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 sm:ml-auto sm:w-auto sm:py-2"
                 >
-                  <span>Portal Eksternal</span>
+                  <span>Absensi Magang</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
