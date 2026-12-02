@@ -5,14 +5,14 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
+import petaBidangImg from '../../assets/images/peta-bidang-tanah.jpg';
 import { siteInfo } from '../../data/siteInfo';
 
 const heroSlides = [
   {
-    image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75',
-    label: 'Kolaborasi Lintas Divisi',
-    caption: 'Sesi ideation & diskusi tim kreatif Batch 3',
+    image: petaBidangImg,
+    label: 'Pemetaan & GIS',
+    caption: 'Deliniasi peta kerja & pengolahan data spasial bidang tanah',
   },
   {
     image:
