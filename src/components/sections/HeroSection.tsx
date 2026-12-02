@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
+import manajemenDokumenImg from '../../assets/images/manajemen-dokumen-kkp.jpg';
 import petaBidangImg from '../../assets/images/peta-bidang-tanah.jpg';
 import { siteInfo } from '../../data/siteInfo';
 
@@ -15,16 +16,9 @@ const heroSlides = [
     caption: 'Deliniasi peta kerja & pengolahan data spasial bidang tanah',
   },
   {
-    image:
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=75',
-    label: 'Pelatihan & Pembekalan',
-    caption: 'Bootcamp Agile & komunikasi profesional',
-  },
-  {
-    image:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=75',
-    label: 'Mentoring Intensif',
-    caption: 'Pendampingan langsung bersama praktisi industri',
+    image: manajemenDokumenImg,
+    label: 'Manajemen Dokumen & KKP',
+    caption: 'Pengelolaan data berkas & verifikasi dokumen pertanahan',
   },
 ];
 
