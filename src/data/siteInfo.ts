@@ -7,9 +7,9 @@ export const siteInfo: SiteInfo = {
   heroTitle: 'Ruang Tumbuh & Dokumentasi Perjalanan',
   heroHighlight: 'MagangHub Batch 3',
   heroSubtitle:
-    'Platform informasi resmi yang merangkum seluruh rangkaian kegiatan, pelatihan kompetensi, kolaborasi lintas divisi, serta potret perjalanan inspiratif peserta MagangHub Batch 3.',
+    'Platform informasi resmi yang merangkum seluruh rangkaian kegiatan, pelatihan kompetensi, kolaborasi lintas seksi, serta potret perjalanan inspiratif peserta MagangHub Batch 3 di Kantor BPN Sampang.',
   aboutSummary:
-    'MagangHub Batch 3 adalah program pemagangan terstruktur yang dirancang untuk menjembatani talenta muda dengan lingkungan kerja profesional melalui pendampingan intensif, proyek nyata, dan penguatan soft skills.',
+    'MagangHub Batch 3 merupakan program pemagangan terstruktur yang dilaksanakan di Kantor BPN Sampang (Kantor Pertanahan Kabupaten Sampang). Program ini menjembatani mahasiswa dengan lingkungan kerja pelayanan publik dan tata kelola pertanahan melalui pendampingan intensif, proyek nyata, serta penguatan soft skills.',
   contact: {
     email: 'halo.batch3@maganghub-placeholder.id',
     phone: '+62 812-0000-0003 (Placeholder)',

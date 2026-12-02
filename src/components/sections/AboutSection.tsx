@@ -42,9 +42,10 @@ export function AboutSection() {
                 Lebih dari Sekadar Magang — Tempat Membangun Karakter, Karya, dan Jejaring
               </h3>
               <p className="mt-3.5 text-sm leading-relaxed text-blue-100/90 sm:text-base">
-                Di Batch 3, setiap peserta didorong untuk aktif bertanya, bereksperimen, dan
-                berkolaborasi lintas divisi. Seluruh proses pembelajaran terdokumentasi secara
-                rapi sebagai rekam jejak profesional yang siap dibawa ke jenjang karier berikutnya.
+                Pada pelaksanaan Batch 3 di Kantor BPN Sampang, setiap peserta terlibat langsung
+                mendukung aktivitas kerja serta berkolaborasi lintas bidang di lingkungan Kantor
+                Pertanahan Kabupaten Sampang. Seluruh proses pembelajaran terdokumentasi secara rapi
+                sebagai rekam jejak profesional yang siap dibawa ke jenjang karier berikutnya.
               </p>
             </div>
 

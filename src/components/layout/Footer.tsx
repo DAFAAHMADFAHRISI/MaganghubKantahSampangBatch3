@@ -26,8 +26,9 @@ export function Footer() {
           <div className="lg:col-span-5">
             <BrandLogo variant="light" />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-              Platform informasi dan dokumentasi perjalanan kegiatan peserta MagangHub Batch 3 —
-              merangkum proses belajar, kolaborasi, serta karya nyata selama program berlangsung.
+              Platform informasi dan dokumentasi perjalanan kegiatan peserta MagangHub Batch 3 di
+              Kantor BPN Sampang — merangkum proses belajar, kolaborasi, serta karya nyata selama
+              program berlangsung.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a

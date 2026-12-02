@@ -64,7 +64,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-1.5 text-xs font-bold tracking-wider text-blue-700 uppercase shadow-sm backdrop-blur-md"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              <span>MAGANGHUB BATCH 3 • 2026</span>
+              <span>MAGANGHUB BATCH 3 • KANTOR BPN SAMPANG</span>
             </motion.div>
 
             <motion.h1
