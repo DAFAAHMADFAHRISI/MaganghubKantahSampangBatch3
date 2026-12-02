@@ -1,0 +1,199 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useActiveSection } from '../../hooks/useActiveSection';
+import { cn } from '../../utils/cn';
+import { BrandLogo } from '../ui/BrandLogo';
+
+interface NavItem {
+  id: string;
+  label: string;
+}
+
+const navItems: NavItem[] = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'tentang', label: 'Tentang' },
+  { id: 'kegiatan', label: 'Kegiatan' },
+  { id: 'dokumentasi', label: 'Dokumentasi' },
+  { id: 'peserta', label: 'Peserta' },
+  { id: 'kontak', label: 'Kontak' },
+];
+
+const sectionIds = ['beranda', 'tentang', 'kegiatan', 'dokumentasi', 'peserta', 'timeline', 'kontak'];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const activeId = useActiveSection(sectionIds, 160);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleNavClick = (id: string) => {
+    setMobileOpen(false);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+        scrolled
+          ? 'border-b border-slate-200/80 bg-white/85 py-3 shadow-sm shadow-slate-900/5 backdrop-blur-xl'
+          : 'bg-transparent py-4',
+      )}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#beranda"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('beranda');
+          }}
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:rounded-xl"
+          aria-label="MagangHub Batch 3 Beranda"
+        >
+          <BrandLogo variant="dark" />
+        </a>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-white/80 p-1.5 shadow-xs backdrop-blur-md lg:flex" aria-label="Navigasi Utama">
+          {navItems.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item.id);
+                }}
+                className={cn(
+                  'relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+                  isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900',
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 shadow-sm shadow-blue-600/25"
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Desktop CTA + Mobile Hamburger */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#timeline"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('timeline');
+            }}
+            className="hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md sm:inline-flex"
+          >
+            <span>Timeline</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/90 text-slate-700 shadow-xs backdrop-blur-md transition hover:bg-slate-100 lg:hidden"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileOpen ? (
+                <motion.span
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <X className="h-5 w-5" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <Menu className="h-5 w-5" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl lg:hidden"
+          >
+            <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Navigasi Mobile">
+              {navItems.map((item, idx) => {
+                const isActive = activeId === item.id;
+                return (
+                  <motion.a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04 }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    className={cn(
+                      'flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors',
+                      isActive
+                        ? 'bg-blue-50 text-blue-700'
+                        : 'text-slate-700 hover:bg-slate-100',
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && <span className="h-2 w-2 rounded-full bg-blue-600" />}
+                  </motion.a>
+                );
+              })}
+              <a
+                href="#timeline"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('timeline');
+                }}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3 text-sm font-semibold text-white shadow-sm"
+              >
+                <span>Lihat Timeline Program</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

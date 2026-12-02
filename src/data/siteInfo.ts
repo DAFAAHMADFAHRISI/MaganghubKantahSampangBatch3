@@ -1,0 +1,64 @@
+import type { AboutFeature, SiteInfo } from '../types';
+
+export const siteInfo: SiteInfo = {
+  brandName: 'MAGANGHUB',
+  batchLabel: 'BATCH 3',
+  tagline: 'Kolaborasi, Inovasi, dan Pengalaman Nyata Dunia Kerja',
+  heroTitle: 'Ruang Tumbuh & Dokumentasi Perjalanan',
+  heroHighlight: 'MagangHub Batch 3',
+  heroSubtitle:
+    'Platform informasi resmi yang merangkum seluruh rangkaian kegiatan, pelatihan kompetensi, kolaborasi lintas divisi, serta potret perjalanan inspiratif peserta MagangHub Batch 3.',
+  aboutSummary:
+    'MagangHub Batch 3 adalah program pemagangan terstruktur yang dirancang untuk menjembatani talenta muda dengan lingkungan kerja profesional melalui pendampingan intensif, proyek nyata, dan penguatan soft skills.',
+  contact: {
+    email: 'halo.batch3@maganghub-placeholder.id',
+    phone: '+62 812-0000-0003 (Placeholder)',
+    address: 'Gedung Pusat Inovasi & Kolaborasi Lt. 3, Jl. Contoh Instansi No. 123 (Ganti dengan alamat resmi)',
+    officeHours: 'Senin – Jumat, 08.00 – 17.00 WIB',
+    instagramUrl: 'https://instagram.com',
+    linkedinUrl: 'https://linkedin.com',
+    youtubeUrl: 'https://youtube.com',
+    portalUrl: 'https://example.com',
+  },
+  stats: [
+    { label: 'Peserta Aktif', value: '48', suffix: '+' },
+    { label: 'Divisi Penempatan', value: '8', suffix: ' Bidang' },
+    { label: 'Agenda & Workshop', value: '24', suffix: '+' },
+    { label: 'Institusi Mitra', value: '16', suffix: ' Kampus' },
+  ],
+};
+
+export const aboutFeatures: AboutFeature[] = [
+  {
+    id: 'tujuan-program',
+    badge: 'Tujuan Utama',
+    title: 'Menjembatani Kampus & Industri',
+    description:
+      'Memberikan pengalaman kerja langsung yang relevan dengan kebutuhan industri modern agar peserta siap berkontribusi secara profesional.',
+    iconName: 'target',
+  },
+  {
+    id: 'manfaat-peserta',
+    badge: 'Manfaat Nyata',
+    title: 'Mentoring & Proyek Kolaboratif',
+    description:
+      'Setiap peserta didampingi mentor berpengalaman dalam menyelesaikan studi kasus nyata, mulai dari riset hingga implementasi.',
+    iconName: 'sparkles',
+  },
+  {
+    id: 'jejaring-profesional',
+    badge: 'Nilai & Jejaring',
+    title: 'Komunitas Lintas Disiplin',
+    description:
+      'Membangun jejaring profesional antarpeserta dari berbagai universitas, divisi teknologi, desain, komunikasi, hingga operasional.',
+    iconName: 'users',
+  },
+  {
+    id: 'sertifikasi-evaluasi',
+    badge: 'Pengembangan Diri',
+    title: 'Evaluasi Berbasis Portofolio',
+    description:
+      'Capaian peserta dinilai secara berkala melalui logbook terstruktur, presentasi capaian, dan portofolio karya akhir.',
+    iconName: 'award',
+  },
+];
