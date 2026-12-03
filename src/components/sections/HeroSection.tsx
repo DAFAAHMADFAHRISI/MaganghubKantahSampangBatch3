@@ -6,6 +6,7 @@ import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
 import manajemenDokumenImg from '../../assets/images/manajemen-dokumen-kkp.jpg';
+import pengembanganSistemImg from '../../assets/images/pengembangan-sistem-ti.jpg';
 import petaBidangImg from '../../assets/images/peta-bidang-tanah.jpg';
 import { siteInfo } from '../../data/siteInfo';
 
@@ -19,6 +20,11 @@ const heroSlides = [
     image: manajemenDokumenImg,
     label: 'Manajemen Dokumen & KKP',
     caption: 'Pengelolaan data berkas & verifikasi dokumen pertanahan',
+  },
+  {
+    image: pengembanganSistemImg,
+    label: 'Teknologi Informasi',
+    caption: 'Pengembangan sistem & dukungan teknis TI Kantor BPN Sampang',
   },
 ];
 
