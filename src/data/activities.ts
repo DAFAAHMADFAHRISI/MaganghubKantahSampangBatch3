@@ -1,3 +1,4 @@
+import kw456Img from '../assets/images/membangun-aplikasi-kw456.jpg';
 import ulangTahunImg from '../assets/images/ulang-tahun-batch3.jpg';
 import type { ActivityCategory, ActivityItem } from '../types';
 
@@ -29,7 +30,29 @@ const ulangTahunTemplate: Omit<ActivityItem, 'id'> = {
   participantsCount: 14,
 };
 
-export const activitiesData: ActivityItem[] = Array.from({ length: 6 }, (_, index) => ({
-  id: `act-ulang-tahun-${index + 1}`,
-  ...ulangTahunTemplate,
-}));
+const kw456Activity: ActivityItem = {
+  id: 'act-kw456',
+  title: 'Membangun Aplikasi KW456',
+  category: 'Pengembangan Kompetensi',
+  date: '2026',
+  location: 'Kantor BPN Sampang',
+  shortDescription:
+    'Kegiatan perancangan dan pengembangan aplikasi KW456 oleh peserta MagangHub Batch 3 untuk mendukung digitalisasi dan pengelolaan data.',
+  fullDescription:
+    'Peserta MagangHub Batch 3 membangun aplikasi KW456 di Kantor BPN Sampang. Kegiatan ini mencakup perancangan struktur aplikasi, penulisan kode program, serta kolaborasi pengujian fitur untuk mendukung efektivitas kerja dan pengelolaan data secara digital.',
+  highlights: [
+    'Perancangan struktur dan alur kerja aplikasi KW456',
+    'Implementasi kode dan pengembangan fitur aplikasi',
+    'Kolaborasi tim dalam pengujian dan penyempurnaan sistem',
+  ],
+  image: kw456Img,
+  participantsCount: 2,
+};
+
+export const activitiesData: ActivityItem[] = [
+  kw456Activity,
+  {
+    id: 'act-ulang-tahun-1',
+    ...ulangTahunTemplate,
+  },
+];
