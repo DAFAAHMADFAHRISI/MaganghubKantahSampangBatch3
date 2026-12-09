@@ -1,19 +1,31 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { documentationCategories, documentationData } from '../../data/documentation';
-import type { DocumentationCategory } from '../../types';
+import { fetchPublicDocumentation } from '../../services/portfolioService';
+import type { DocumentationCategory, DocumentationItem } from '../../types';
 import { cn } from '../../utils/cn';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Gallery } from './Gallery';
 import { Lightbox } from './Lightbox';
 
 export function DocumentationSection() {
+  const [items, setItems] = useState<DocumentationItem[]>(documentationData);
   const [selectedCategory, setSelectedCategory] = useState<DocumentationCategory>('Semua');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    fetchPublicDocumentation().then((docs) => {
+      if (active) setItems(docs);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filteredItems =
     selectedCategory === 'Semua'
-      ? documentationData
-      : documentationData.filter((item) => item.category === selectedCategory);
+      ? items
+      : items.filter((item) => item.category === selectedCategory);
 
   const handleCategoryChange = (cat: DocumentationCategory) => {
     setSelectedCategory(cat);

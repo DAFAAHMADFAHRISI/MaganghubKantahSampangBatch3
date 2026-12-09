@@ -2,19 +2,31 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Calendar, CheckCircle2, MapPin, Users, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { activitiesData, activityCategories } from '../../data/activities';
+import { fetchPublicActivities } from '../../services/portfolioService';
 import type { ActivityCategory, ActivityItem } from '../../types';
 import { cn } from '../../utils/cn';
 import { ActivityCard } from '../cards/ActivityCard';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export function ActivitySection() {
+  const [activities, setActivities] = useState<ActivityItem[]>(activitiesData);
   const [selectedCategory, setSelectedCategory] = useState<ActivityCategory>('Semua');
   const [activeActivity, setActiveActivity] = useState<ActivityItem | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    fetchPublicActivities().then((items) => {
+      if (active) setActivities(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filteredActivities =
     selectedCategory === 'Semua'
-      ? activitiesData
-      : activitiesData.filter((item) => item.category === selectedCategory);
+      ? activities
+      : activities.filter((item) => item.category === selectedCategory);
 
   useEffect(() => {
     if (!activeActivity) return;
