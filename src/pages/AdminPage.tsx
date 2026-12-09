@@ -7,6 +7,7 @@ import {
   ImagePlus,
   LogOut,
   MapPin,
+  Pencil,
   Plus,
   Search,
   Trash2,
@@ -26,6 +27,8 @@ import {
   deleteDocumentation,
   fetchAdminActivities,
   fetchAdminDocumentation,
+  updateActivity,
+  updateDocumentation,
   uploadMediaFile,
 } from '../services/portfolioService';
 import type { ActivityItem, DocumentationItem } from '../types';
@@ -38,6 +41,21 @@ const editableActivityCategories = activityCategories.filter(
 const editableDocCategories = documentationCategories.filter(
   (c): c is DocumentationItem['category'] => c !== 'Semua',
 );
+
+const INDONESIAN_MONTHS: Record<string, string> = {
+  januari: '01',
+  februari: '02',
+  maret: '03',
+  april: '04',
+  mei: '05',
+  juni: '06',
+  juli: '07',
+  agustus: '08',
+  september: '09',
+  oktober: '10',
+  november: '11',
+  desember: '12',
+};
 
 function getTodayIso(): string {
   const now = new Date();
@@ -54,6 +72,21 @@ function formatIndonesianDate(isoDate: string): string {
     month: 'long',
     year: 'numeric',
   }).format(parsed);
+}
+
+function parseIndonesianDateToIso(dateStr: string): string {
+  if (!dateStr) return getTodayIso();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+  const parts = dateStr.trim().toLowerCase().split(/\s+/);
+  if (parts.length === 3) {
+    const day = parts[0].padStart(2, '0');
+    const month = INDONESIAN_MONTHS[parts[1]];
+    const year = parts[2];
+    if (month && /^\d{4}$/.test(year) && /^\d{2}$/.test(day)) {
+      return `${year}-${month}-${day}`;
+    }
+  }
+  return getTodayIso();
 }
 
 export function AdminPage() {
@@ -73,7 +106,9 @@ export function AdminPage() {
   const [filterCategory, setFilterCategory] = useState('Semua');
   const [filterDate, setFilterDate] = useState('');
 
-  // Form Kegiatan
+  // Form Kegiatan (+ Edit state)
+  const [editingActId, setEditingActId] = useState<string | null>(null);
+  const [existingActImage, setExistingActImage] = useState<string | null>(null);
   const [actTitle, setActTitle] = useState('');
   const [actCategory, setActCategory] = useState<ActivityItem['category']>(
     editableActivityCategories[0],
@@ -83,10 +118,12 @@ export function AdminPage() {
   const [actParticipants, setActParticipants] = useState(2);
   const [actShortDesc, setActShortDesc] = useState('');
   const [actFullDesc, setActFullDesc] = useState('');
-  const [actHighlights, setActHighlights] = useState('');
+  const [actHighlights, setActHighlights] = useState<string[]>(['']);
   const [actFile, setActFile] = useState<File | null>(null);
 
-  // Form Dokumentasi
+  // Form Dokumentasi (+ Edit state)
+  const [editingDocId, setEditingDocId] = useState<string | null>(null);
+  const [existingDocImage, setExistingDocImage] = useState<string | null>(null);
   const [docTitle, setDocTitle] = useState('');
   const [docCategory, setDocCategory] = useState<DocumentationItem['category']>(
     editableDocCategories[0],
@@ -95,20 +132,23 @@ export function AdminPage() {
   const [docCaption, setDocCaption] = useState('');
   const [docFile, setDocFile] = useState<File | null>(null);
 
-  const actPreviewUrl = useMemo(() => (actFile ? URL.createObjectURL(actFile) : null), [actFile]);
-  const docPreviewUrl = useMemo(() => (docFile ? URL.createObjectURL(docFile) : null), [docFile]);
+  const actObjectUrl = useMemo(() => (actFile ? URL.createObjectURL(actFile) : null), [actFile]);
+  const docObjectUrl = useMemo(() => (docFile ? URL.createObjectURL(docFile) : null), [docFile]);
+
+  const actPreviewUrl = actObjectUrl ?? existingActImage;
+  const docPreviewUrl = docObjectUrl ?? existingDocImage;
 
   useEffect(() => {
     return () => {
-      if (actPreviewUrl) URL.revokeObjectURL(actPreviewUrl);
+      if (actObjectUrl) URL.revokeObjectURL(actObjectUrl);
     };
-  }, [actPreviewUrl]);
+  }, [actObjectUrl]);
 
   useEffect(() => {
     return () => {
-      if (docPreviewUrl) URL.revokeObjectURL(docPreviewUrl);
+      if (docObjectUrl) URL.revokeObjectURL(docObjectUrl);
     };
-  }, [docPreviewUrl]);
+  }, [docObjectUrl]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -148,11 +188,73 @@ export function AdminPage() {
     };
   }, [session]);
 
+  const resetActivityForm = () => {
+    setEditingActId(null);
+    setExistingActImage(null);
+    setActTitle('');
+    setActCategory(editableActivityCategories[0]);
+    setActDate(getTodayIso());
+    setActLocation('Kantor BPN Sampang');
+    setActParticipants(2);
+    setActShortDesc('');
+    setActFullDesc('');
+    setActHighlights(['']);
+    setActFile(null);
+  };
+
+  const resetDocForm = () => {
+    setEditingDocId(null);
+    setExistingDocImage(null);
+    setDocTitle('');
+    setDocCategory(editableDocCategories[0]);
+    setDocDate(getTodayIso());
+    setDocCaption('');
+    setDocFile(null);
+  };
+
   const handleTabChange = (nextTab: Tab) => {
     setTab(nextTab);
     setFilterCategory('Semua');
     setSearchQuery('');
     setFilterDate('');
+  };
+
+  const handleStartEditActivity = (item: ActivityItem) => {
+    setEditingActId(item.id);
+    setExistingActImage(item.image);
+    setActTitle(item.title);
+    setActCategory(item.category);
+    setActDate(parseIndonesianDateToIso(item.date));
+    setActLocation(item.location);
+    setActParticipants(item.participantsCount);
+    setActShortDesc(item.shortDescription);
+    setActFullDesc(item.fullDescription);
+    setActHighlights(item.highlights.length > 0 ? item.highlights : ['']);
+    setActFile(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleStartEditDoc = (item: DocumentationItem) => {
+    setEditingDocId(item.id);
+    setExistingDocImage(item.image);
+    setDocTitle(item.title);
+    setDocCategory(item.category);
+    setDocDate(parseIndonesianDateToIso(item.date));
+    setDocCaption(item.caption);
+    setDocFile(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHighlightChange = (index: number, value: string) => {
+    setActHighlights((prev) => prev.map((item, idx) => (idx === index ? value : item)));
+  };
+
+  const handleAddHighlight = () => {
+    setActHighlights((prev) => [...prev, '']);
+  };
+
+  const handleRemoveHighlight = (index: number) => {
+    setActHighlights((prev) => (prev.length > 1 ? prev.filter((_, idx) => idx !== index) : ['']));
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -177,22 +279,22 @@ export function AdminPage() {
     toast.success('Berhasil keluar');
   };
 
-  const handleCreateActivity = async (e: React.FormEvent) => {
+  const handleSubmitActivity = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!actFile) {
+    if (!actFile && !existingActImage) {
       toast.error('Pilih foto kegiatan terlebih dahulu');
       return;
     }
 
     setSubmitting(true);
     try {
-      const imageUrl = await uploadMediaFile(actFile, 'activities');
-      const highlights = actHighlights
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean);
+      const imageUrl = actFile
+        ? await uploadMediaFile(actFile, 'activities')
+        : (existingActImage as string);
 
-      const created = await createActivity({
+      const highlights = actHighlights.map((line) => line.trim()).filter(Boolean);
+
+      const payload: Omit<ActivityItem, 'id'> = {
         title: actTitle.trim(),
         category: actCategory,
         date: formatIndonesianDate(actDate),
@@ -202,51 +304,62 @@ export function AdminPage() {
         highlights,
         image: imageUrl,
         participantsCount: Number(actParticipants) || 1,
-      });
+      };
 
-      setActivities((prev) => [created, ...prev]);
-      setActTitle('');
-      setActDate(getTodayIso());
-      setActShortDesc('');
-      setActFullDesc('');
-      setActHighlights('');
-      setActFile(null);
-      toast.success('Kegiatan berhasil ditambahkan');
+      if (editingActId) {
+        const updated = await updateActivity(editingActId, payload);
+        setActivities((prev) => prev.map((item) => (item.id === editingActId ? updated : item)));
+        toast.success('Perubahan kegiatan disimpan');
+      } else {
+        const created = await createActivity(payload);
+        setActivities((prev) => [created, ...prev]);
+        toast.success('Kegiatan berhasil ditambahkan');
+      }
+
+      resetActivityForm();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Gagal menambah kegiatan';
+      const message = err instanceof Error ? err.message : 'Gagal menyimpan kegiatan';
       toast.error(message);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleCreateDoc = async (e: React.FormEvent) => {
+  const handleSubmitDoc = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!docFile) {
+    if (!docFile && !existingDocImage) {
       toast.error('Pilih foto dokumentasi terlebih dahulu');
       return;
     }
 
     setSubmitting(true);
     try {
-      const imageUrl = await uploadMediaFile(docFile, 'documentation');
-      const created = await createDocumentation({
+      const imageUrl = docFile
+        ? await uploadMediaFile(docFile, 'documentation')
+        : (existingDocImage as string);
+
+      const payload: Omit<DocumentationItem, 'id'> = {
         title: docTitle.trim(),
         category: docCategory,
         date: formatIndonesianDate(docDate),
         caption: docCaption.trim(),
         image: imageUrl,
         aspect: 'landscape',
-      });
+      };
 
-      setDocs((prev) => [created, ...prev]);
-      setDocTitle('');
-      setDocDate(getTodayIso());
-      setDocCaption('');
-      setDocFile(null);
-      toast.success('Dokumentasi berhasil ditambahkan');
+      if (editingDocId) {
+        const updated = await updateDocumentation(editingDocId, payload);
+        setDocs((prev) => prev.map((item) => (item.id === editingDocId ? updated : item)));
+        toast.success('Perubahan dokumentasi disimpan');
+      } else {
+        const created = await createDocumentation(payload);
+        setDocs((prev) => [created, ...prev]);
+        toast.success('Dokumentasi berhasil ditambahkan');
+      }
+
+      resetDocForm();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Gagal menambah dokumentasi';
+      const message = err instanceof Error ? err.message : 'Gagal menyimpan dokumentasi';
       toast.error(message);
     } finally {
       setSubmitting(false);
@@ -257,6 +370,7 @@ export function AdminPage() {
     try {
       await deleteActivity(id);
       setActivities((prev) => prev.filter((item) => item.id !== id));
+      if (editingActId === id) resetActivityForm();
       toast.success('Kegiatan dihapus');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Gagal menghapus kegiatan';
@@ -268,6 +382,7 @@ export function AdminPage() {
     try {
       await deleteDocumentation(id);
       setDocs((prev) => prev.filter((item) => item.id !== id));
+      if (editingDocId === id) resetDocForm();
       toast.success('Dokumentasi dihapus');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Gagal menghapus dokumentasi';
@@ -482,17 +597,34 @@ export function AdminPage() {
           <div className="lg:col-span-5">
             {tab === 'activities' ? (
               <form
-                onSubmit={handleCreateActivity}
+                onSubmit={handleSubmitActivity}
                 className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
-                <div className="border-b border-slate-100 pb-3">
-                  <h2 className="font-display flex items-center gap-2 text-lg font-bold text-slate-900">
-                    <Plus className="h-5 w-5 text-blue-600" />
-                    Tambah Kegiatan Baru
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Data akan langsung tampil di bagian Kegiatan pada website.
-                  </p>
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h2 className="font-display flex items-center gap-2 text-lg font-bold text-slate-900">
+                      {editingActId ? (
+                        <Pencil className="h-5 w-5 text-amber-600" />
+                      ) : (
+                        <Plus className="h-5 w-5 text-blue-600" />
+                      )}
+                      {editingActId ? 'Edit Kegiatan' : 'Tambah Kegiatan Baru'}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {editingActId
+                        ? 'Ubah data kegiatan lalu klik Simpan Perubahan.'
+                        : 'Data akan langsung tampil di bagian Kegiatan pada website.'}
+                    </p>
+                  </div>
+                  {editingActId && (
+                    <button
+                      type="button"
+                      onClick={resetActivityForm}
+                      className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    >
+                      Batal
+                    </button>
+                  )}
                 </div>
 
                 <div>
@@ -547,7 +679,7 @@ export function AdminPage() {
                       placeholder="Kantor BPN Sampang"
                       value={actLocation}
                       onChange={(e) => setActLocation(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
                     />
                   </div>
                   <div>
@@ -560,7 +692,7 @@ export function AdminPage() {
                       required
                       value={actParticipants}
                       onChange={(e) => setActParticipants(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
                     />
                   </div>
                 </div>
@@ -594,20 +726,49 @@ export function AdminPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700">
-                    Poin Highlight{' '}
-                    <span className="font-normal text-slate-400">(1 baris per poin)</span>
+                    Poin Highlight
                   </label>
-                  <textarea
-                    rows={2}
-                    placeholder={'Perancangan fitur aplikasi\nPengujian bersama tim'}
-                    value={actHighlights}
-                    onChange={(e) => setActHighlights(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
-                  />
+                  <div className="mt-1.5 space-y-2">
+                    {actHighlights.map((point, index) => (
+                      <div key={index} className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          placeholder={`Poin highlight ${index + 1}`}
+                          value={point}
+                          onChange={(e) => handleHighlightChange(index, e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15"
+                        />
+                        {index === actHighlights.length - 1 ? (
+                          <button
+                            type="button"
+                            onClick={handleAddHighlight}
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600 transition hover:bg-blue-100"
+                            title="Tambah poin highlight"
+                          >
+                            <Plus className="h-4 w-4" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveHighlight(index)}
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                            title="Hapus poin"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Foto Kegiatan</label>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Foto Kegiatan{' '}
+                    {editingActId && (
+                      <span className="font-normal text-slate-400">(opsional saat edit)</span>
+                    )}
+                  </label>
                   <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 text-center transition hover:border-blue-400 hover:bg-blue-50/30">
                     {actPreviewUrl ? (
                       <img
@@ -619,7 +780,11 @@ export function AdminPage() {
                       <ImagePlus className="h-7 w-7 text-blue-600" />
                     )}
                     <span className="text-xs font-semibold text-slate-600">
-                      {actFile ? actFile.name : 'Klik untuk pilih foto kegiatan'}
+                      {actFile
+                        ? actFile.name
+                        : editingActId
+                          ? 'Klik untuk ganti foto kegiatan'
+                          : 'Klik untuk pilih foto kegiatan'}
                     </span>
                     <input
                       type="file"
@@ -635,22 +800,43 @@ export function AdminPage() {
                   disabled={submitting}
                   className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:opacity-95 disabled:opacity-50"
                 >
-                  {submitting ? 'Mengunggah & Menyimpan...' : 'Simpan Kegiatan'}
+                  {submitting
+                    ? 'Menyimpan...'
+                    : editingActId
+                      ? 'Simpan Perubahan'
+                      : 'Simpan Kegiatan'}
                 </button>
               </form>
             ) : (
               <form
-                onSubmit={handleCreateDoc}
+                onSubmit={handleSubmitDoc}
                 className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
-                <div className="border-b border-slate-100 pb-3">
-                  <h2 className="font-display flex items-center gap-2 text-lg font-bold text-slate-900">
-                    <Plus className="h-5 w-5 text-blue-600" />
-                    Tambah Dokumentasi Baru
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Foto akan tampil di Galeri Dokumentasi pada website.
-                  </p>
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h2 className="font-display flex items-center gap-2 text-lg font-bold text-slate-900">
+                      {editingDocId ? (
+                        <Pencil className="h-5 w-5 text-amber-600" />
+                      ) : (
+                        <Plus className="h-5 w-5 text-blue-600" />
+                      )}
+                      {editingDocId ? 'Edit Dokumentasi' : 'Tambah Dokumentasi Baru'}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {editingDocId
+                        ? 'Ubah data dokumentasi lalu klik Simpan Perubahan.'
+                        : 'Foto akan tampil di Galeri Dokumentasi pada website.'}
+                    </p>
+                  </div>
+                  {editingDocId && (
+                    <button
+                      type="button"
+                      onClick={resetDocForm}
+                      className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    >
+                      Batal
+                    </button>
+                  )}
                 </div>
 
                 <div>
@@ -714,7 +900,10 @@ export function AdminPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700">
-                    Foto Dokumentasi
+                    Foto Dokumentasi{' '}
+                    {editingDocId && (
+                      <span className="font-normal text-slate-400">(opsional saat edit)</span>
+                    )}
                   </label>
                   <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-4 text-center transition hover:border-blue-400 hover:bg-blue-50/30">
                     {docPreviewUrl ? (
@@ -727,7 +916,11 @@ export function AdminPage() {
                       <ImagePlus className="h-7 w-7 text-blue-600" />
                     )}
                     <span className="text-xs font-semibold text-slate-600">
-                      {docFile ? docFile.name : 'Klik untuk pilih foto dokumentasi'}
+                      {docFile
+                        ? docFile.name
+                        : editingDocId
+                          ? 'Klik untuk ganti foto dokumentasi'
+                          : 'Klik untuk pilih foto dokumentasi'}
                     </span>
                     <input
                       type="file"
@@ -743,7 +936,11 @@ export function AdminPage() {
                   disabled={submitting}
                   className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:opacity-95 disabled:opacity-50"
                 >
-                  {submitting ? 'Mengunggah & Menyimpan...' : 'Simpan Dokumentasi'}
+                  {submitting
+                    ? 'Menyimpan...'
+                    : editingDocId
+                      ? 'Simpan Perubahan'
+                      : 'Simpan Dokumentasi'}
                 </button>
               </form>
             )}
@@ -822,7 +1019,11 @@ export function AdminPage() {
                   {filteredActivities.map((item) => (
                     <div
                       key={item.id}
-                      className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:shadow-sm sm:flex-row sm:items-center"
+                      className={`flex flex-col gap-4 rounded-2xl border bg-white p-4 shadow-xs transition hover:shadow-sm sm:flex-row sm:items-center ${
+                        editingActId === item.id
+                          ? 'border-amber-400 ring-2 ring-amber-400/20'
+                          : 'border-slate-200'
+                      }`}
                     >
                       <img
                         src={item.image}
@@ -856,14 +1057,24 @@ export function AdminPage() {
                           </span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteActivity(item.id)}
-                        className="self-end rounded-xl border border-slate-200 p-2.5 text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 sm:self-center"
-                        title="Hapus kegiatan"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-2 self-end sm:self-center">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditActivity(item)}
+                          className="rounded-xl border border-slate-200 p-2.5 text-slate-500 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600"
+                          title="Edit kegiatan"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteActivity(item.id)}
+                          className="rounded-xl border border-slate-200 p-2.5 text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                          title="Hapus kegiatan"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -887,7 +1098,11 @@ export function AdminPage() {
                 {filteredDocs.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:shadow-sm sm:flex-row sm:items-center"
+                    className={`flex flex-col gap-4 rounded-2xl border bg-white p-4 shadow-xs transition hover:shadow-sm sm:flex-row sm:items-center ${
+                      editingDocId === item.id
+                        ? 'border-amber-400 ring-2 ring-amber-400/20'
+                        : 'border-slate-200'
+                    }`}
                   >
                     <img
                       src={item.image}
@@ -907,14 +1122,24 @@ export function AdminPage() {
                       <h3 className="mt-1.5 truncate font-semibold text-slate-900">{item.title}</h3>
                       <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{item.caption}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteDoc(item.id)}
-                      className="self-end rounded-xl border border-slate-200 p-2.5 text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 sm:self-center"
-                      title="Hapus dokumentasi"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex items-center gap-2 self-end sm:self-center">
+                      <button
+                        type="button"
+                        onClick={() => handleStartEditDoc(item)}
+                        className="rounded-xl border border-slate-200 p-2.5 text-slate-500 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600"
+                        title="Edit dokumentasi"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteDoc(item.id)}
+                        className="rounded-xl border border-slate-200 p-2.5 text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                        title="Hapus dokumentasi"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
