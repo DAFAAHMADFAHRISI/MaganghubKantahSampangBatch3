@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ClipboardCheck, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ClipboardCheck, LogIn, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { siteInfo } from '../../data/siteInfo';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { cn } from '../../utils/cn';
@@ -120,6 +121,14 @@ export function Navbar() {
             <ArrowUpRight className="h-4 w-4" />
           </a>
 
+          <Link
+            to="/admin"
+            className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 hover:shadow-sm lg:inline-flex"
+          >
+            <LogIn className="h-4 w-4" />
+            <span>Login</span>
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -210,6 +219,14 @@ export function Navbar() {
                 <span>Lihat Timeline Program</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+              <Link
+                to="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Login Admin</span>
+              </Link>
             </nav>
           </motion.div>
         )}
