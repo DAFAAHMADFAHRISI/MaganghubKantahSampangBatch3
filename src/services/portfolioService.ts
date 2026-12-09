@@ -156,6 +156,33 @@ export async function deleteActivity(id: string): Promise<void> {
   if (error) throw error;
 }
 
+export async function updateActivity(
+  id: string,
+  payload: Omit<ActivityItem, 'id'>,
+): Promise<ActivityItem> {
+  if (!supabase) throw new Error('Supabase belum dikonfigurasi.');
+
+  const { data, error } = await supabase
+    .from('activities')
+    .update({
+      title: payload.title,
+      category: payload.category,
+      date: payload.date,
+      location: payload.location,
+      short_description: payload.shortDescription,
+      full_description: payload.fullDescription,
+      highlights: payload.highlights,
+      image_url: payload.image,
+      participants_count: payload.participantsCount,
+    })
+    .eq('id', id)
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  return mapActivityRow(data as ActivityRow);
+}
+
 export async function createDocumentation(
   payload: Omit<DocumentationItem, 'id'>,
 ): Promise<DocumentationItem> {
@@ -171,6 +198,30 @@ export async function createDocumentation(
       image_url: payload.image,
       aspect: payload.aspect ?? 'landscape',
     })
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  return mapDocumentationRow(data as DocumentationRow);
+}
+
+export async function updateDocumentation(
+  id: string,
+  payload: Omit<DocumentationItem, 'id'>,
+): Promise<DocumentationItem> {
+  if (!supabase) throw new Error('Supabase belum dikonfigurasi.');
+
+  const { data, error } = await supabase
+    .from('documentation')
+    .update({
+      title: payload.title,
+      category: payload.category,
+      date: payload.date,
+      caption: payload.caption,
+      image_url: payload.image,
+      aspect: payload.aspect ?? 'landscape',
+    })
+    .eq('id', id)
     .select('*')
     .single();
 
